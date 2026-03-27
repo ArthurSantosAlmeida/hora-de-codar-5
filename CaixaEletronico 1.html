@@ -1,0 +1,175 @@
+<html>
+
+<head>
+
+	<script>
+
+		// 1 - Ao acessar o sistema, pergunte o nome do usuário e diga "Olá {Nome} é um prazer ter você por aqui!"
+		var nomeUsuario = prompt("Digite seu nome: ");
+		alert("Olá " + nomeUsuario + " é um prazer ter você por aqui!");
+
+		// 2 - Na função "inicio", utilize escolha/caso (switch/case) ou when (quando), se possível, para validar a opção escolhida pelo usuário.
+		// 8 - No menu principal, a ordem das opções deve ser: Saldo, Extrato, Saque, Depósito, Transferência e Sair.
+
+		var saldo = 100.5; //Float
+		function inicio() {
+
+			var escolha = parseInt(prompt("Selecione uma opção 1.) Saldo\n2.) Extrato\n3.) Saque\n4.) Depósito\n5.) Transferência\n6.) Sair"));
+
+			switch (escolha) {
+				case 1:
+					consultarSaldo();
+					break;
+				case 2:
+					consultarExtrato();
+					break;
+				case 3:
+					realizarSaque();
+					break;
+				case 4:
+					realizarDeposito();
+					break;
+				case 5:
+					realizarTransferencia();
+					break;
+				case 6:
+					sair();
+					break;
+				default:
+					erroMenu();
+					break;
+			}
+		}
+
+		function consultarSaldo() {
+			if (validarConta()) {
+				alert('Seu saldo atual é: ' + saldo);
+				inicio();
+			}
+		}
+
+		function realizarDeposito() {
+			/*10 - Caso o usuário informe um valor para depósito igual ou menor que zero, não deixe a operação ocorrer. 
+			Exiba uma mensagem de "Operação não autorizada".*/
+
+			if (validarConta()) {
+				var deposito = parseFloat(prompt('Qual o valor para depósito?'));
+				// Not a Number
+				if (isNaN(deposito) || deposito === '') {
+					alert('Por favor, informe um número:');
+					realizarDeposito();
+				} else if (deposito > 0) {
+					saldo += deposito;
+					consultarSaldo();
+				} else {
+					erroOperacao();
+				}
+			} 
+		}
+
+		function realizarSaque() {
+
+			/* 3 - Sempre que o usuário for sacar dinheiro, o valor restante não pode ser negativo, ou seja, 
+			caso o usuário tente sacar mais do que tem em saldo, a ação não deve ocorrer. 
+			Exiba uma mensagem de "Operação não autorizada".*/
+
+			/* 4 - Sempre que o usuário for sacar dinheiro, o valor a ser sacado não pode ser igual ou menor que zero. 
+			Exiba uma mensagem de "Operação não autorizada".*/
+
+			if (validarConta()) {
+				var saque = parseFloat(prompt('Qual o valor para saque?'));
+				if (isNaN(saque) || saque === '') {
+					alert('Por favor, informe um número:');
+					realizarSaque();
+				} else if (saque > saldo || saque <= 0) {
+					erroOperacao();
+				} else {
+					saldo -= saque;
+					consultarSaldo();
+				}
+			}
+		}
+
+		function erroMenu() {
+			/* 9 - Atualize a função "erro" com as novas opções do menu.*/
+			alert('Por favor, informe um número entre 1 a 6');
+			inicio();
+		}
+
+		function erroOperacao() {
+			alert("Operação não autorizada");
+		}
+
+		function sair() {
+			/* 13 - Quando o usuário escolher sair do sistema, 
+			exiba uma mensagem agradecendo por utilizar os serviços do banco: "{Nome}, foi um prazer ter você por aqui!".*/
+				var confirma = confirm('Você deseja sair?');
+				if (confirma) {
+					alert(nomeUsuario + ", foi um prazer ter você por aqui!");
+					window.close();
+				} else {
+					inicio();
+			} 
+		}
+
+		function validarConta() {
+			/* 11 - Sempre que o usuário for acessar o saldo, sacar, retirar o extrato ou transferir dinheiro é necessário que 
+			ele informe uma senha. Essa senha deve ser validada com uma condicional. A senha é 3589.*/
+			// 12 - Caso a senha informada não seja a correta, é necessário chamar a função atual novamente. 
+			var senha = parseInt(prompt("Digite a senha da conta: "));
+			if (senha === 3589) {
+				return true
+			} else {
+				alert("Senha incorreta");
+				return validarConta();
+			}
+		}
+
+		// 5 - Adicionar a opção para ver o extrato (coloque algumas compras ou depósitos fictícios).
+		function consultarExtrato() {
+			if (validarConta()) {
+				saque = [500, 200, 300, 100];
+				deposito = [1000, 200, 200, 200, 200, 200];
+				console.table(saque, deposito);
+			}
+			inicio();
+		}
+
+		function realizarTransferencia() {
+			/* 6 - Adicionar a opção para fazer uma transferência. A transferência consiste em você informar o 
+			número de uma conta (pode ser qualquer número, mas obrigatoriamente um número, ou seja, 
+			nenhum outro caractere deve ser aceito), perguntar o valor da transferência e remover o valor 
+			da conta da mesma forma como na ação do saldo. Caso o usuário tente transferir mais do que tem em saldo,
+			a ação não deve ocorrer. Exiba uma mensagem de "Operação não autorizada".*/
+
+			/* 7 - Sempre que o usuário for transferir dinheiro,  
+			o valor a ser transferido não pode ser igual ou menor que zero, ou seja, 
+			caso o usuário tente transferir mais do que tem em saldo, a ação não deve ocorrer. 
+			Exiba uma mensagem de "Operação não autorizada".*/
+
+			if (validarConta()) {
+				var numeroConta = parseInt(prompt("Digite o número da conta: "));
+				if (isNaN(numeroConta) || numeroConta === '') {
+					alert('Por favor, informe um número:');
+					realizarTransferencia();
+				} else {
+					var transferencia = parseFloat(prompt("Digite o valor a ser transferido: "));
+					if (!isNaN(transferencia) && transferencia > 0 && transferencia <= saldo) {
+						saldo -= transferencia;
+						consultarSaldo();
+					} else {
+						erroOperacao();
+					}
+				}
+			}
+		}
+
+		inicio();
+	</script>
+</head>
+
+<body>
+
+</body>
+
+</html>
